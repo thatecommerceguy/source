@@ -102,10 +102,6 @@ h1, h2, h3, h4, h5, h6 {
   padding-inline: var(--gutter);
 }
 
-.section .container {
-  padding-inline: 0;
-}
-
 .section--alt {
   background: var(--color-bg-alt);
 }
@@ -668,7 +664,8 @@ h1, h2, h3, h4, h5, h6 {
 .footer {
   background: var(--color-bg-dark);
   color: var(--color-text-inv);
-  padding: 56px 0 0;
+  padding-block: 56px;
+  padding-inline: var(--gutter);
 }
 
 .footer .header__logo-text {
@@ -753,7 +750,8 @@ h1, h2, h3, h4, h5, h6 {
 /* --- Page Banner --- */
 .page-banner {
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-mid) 100%);
-  padding: 48px 0;
+  padding-block: 48px;
+  padding-inline: var(--gutter);
   text-align: center;
 }
 
@@ -774,7 +772,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* --- Breadcrumb --- */
 .breadcrumb {
-  padding: 16px 0;
+  padding-block: 16px;
+  padding-inline: var(--gutter);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -810,7 +809,6 @@ h1, h2, h3, h4, h5, h6 {
   display: grid;
   grid-template-columns: 240px 1fr;
   gap: 32px;
-  padding: 40px 0 80px;
 }
 
 /* --- Sidebar --- */
@@ -987,7 +985,6 @@ h1, h2, h3, h4, h5, h6 {
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
-  padding: 40px 0 60px;
 }
 
 .product-hero__image-wrap {
@@ -1340,7 +1337,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .page-banner {
-    padding: 32px 0;
+    padding-block: 32px;
   }
 
   .page-banner__title {
