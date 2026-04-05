@@ -275,3 +275,25 @@ class ProductTabs extends HTMLElement {
 }
 
 customElements.define("product-tabs", ProductTabs);
+
+
+/**
+ * Scroll-direction header: show on scroll up, hide on scroll down.
+ */
+(function () {
+  const header = document.querySelector(".header");
+  if (!header) return;
+
+  let last = 0;
+  const threshold = 60;
+
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    if (y > last && y > threshold) {
+      header.classList.add("header--hidden");
+    } else {
+      header.classList.remove("header--hidden");
+    }
+    last = y;
+  }, { passive: true });
+})();
