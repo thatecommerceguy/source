@@ -128,123 +128,126 @@
     </div>
   </section>
 
-  <!-- Tabs -->
-  <section class="container">
-    <product-tabs>
-      <div class="tabs">
-        <div class="tabs__list">
-          <button class="tabs__tab tabs__tab--active" data-tab="specs">Specifications</button>
-          <button class="tabs__tab" data-tab="features">Key Features</button>
+  <!-- Specifications -->
+  <section class="section">
+    <div class="container">
+      <div class="specs__header">
+        <h2 class="section__title">Specifications</h2>
+        <button class="specs__print" onclick="window.print()" aria-label="Print specifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print Specs
+        </button>
+      </div>
+      <table class="specs__table" id="specs-table">
+        <tbody>
+          <tr class="specs__row">
+            <td class="specs__param">Chemical Name</td>
+            <td class="specs__value">2,6-Difluorobenzamide</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">CAS Number</td>
+            <td class="specs__value">18509-18-7</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Molecular Formula</td>
+            <td class="specs__value">C<sub>7</sub>H<sub>5</sub>F<sub>2</sub>NO</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Molecular Weight</td>
+            <td class="specs__value">157.12 g/mol</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Appearance</td>
+            <td class="specs__value">White to off-white crystalline powder</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Assay / Purity</td>
+            <td class="specs__value">&ge;98.0% (HPLC)</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Melting Point</td>
+            <td class="specs__value">158&ndash;162&deg;C</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Solubility</td>
+            <td class="specs__value">Soluble in DMSO, DMF; slightly soluble in water</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Loss on Drying</td>
+            <td class="specs__value">&le;0.5%</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Heavy Metals</td>
+            <td class="specs__value">&le;10 ppm</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">pH (1% solution)</td>
+            <td class="specs__value">5.5&ndash;7.0</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Storage</td>
+            <td class="specs__value">Store in a cool, dry place away from direct sunlight; sealed container</td>
+          </tr>
+          <tr class="specs__row">
+            <td class="specs__param">Packaging</td>
+            <td class="specs__value">As per requirement</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header">
+        <h2 class="section__title">Key Features</h2>
+        <hr class="section__rule">
+      </div>
+      <div class="features-grid">
+
+        <div class="features-grid__card">
+          <div class="features-grid__icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h4 class="features-grid__title">High Purity &ge;98%</h4>
+          <p class="features-grid__text">Reliable performance as an intermediate in benzamide-class insecticide synthesis, verified by HPLC analysis.</p>
         </div>
-      </div>
 
-      <!-- Specifications Panel -->
-      <div class="tabs__panel tabs__panel--active" data-panel="specs">
-        <table class="specs__table">
-          <tbody>
-            <tr class="specs__row">
-              <td class="specs__param">Chemical Name</td>
-              <td class="specs__value">2,6-Difluorobenzamide</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">CAS Number</td>
-              <td class="specs__value">18509-18-7</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Molecular Formula</td>
-              <td class="specs__value">C<sub>7</sub>H<sub>5</sub>F<sub>2</sub>NO</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Molecular Weight</td>
-              <td class="specs__value">157.12 g/mol</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Appearance</td>
-              <td class="specs__value">White to off-white crystalline powder</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Assay / Purity</td>
-              <td class="specs__value">&ge;98.0% (HPLC)</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Melting Point</td>
-              <td class="specs__value">158&ndash;162&deg;C</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Solubility</td>
-              <td class="specs__value">Soluble in DMSO, DMF; slightly soluble in water</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Loss on Drying</td>
-              <td class="specs__value">&le;0.5%</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Heavy Metals</td>
-              <td class="specs__value">&le;10 ppm</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">pH (1% solution)</td>
-              <td class="specs__value">5.5&ndash;7.0</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Storage</td>
-              <td class="specs__value">Store in a cool, dry place away from direct sunlight; sealed container</td>
-            </tr>
-            <tr class="specs__row">
-              <td class="specs__param">Packaging</td>
-              <td class="specs__value">As per requirement</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Features Panel -->
-      <div class="tabs__panel" data-panel="features">
-        <div class="features-grid">
-
-          <div class="features-grid__card">
-            <div class="features-grid__icon">
-              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            </div>
-            <h4 class="features-grid__title">High Purity &ge;98%</h4>
-            <p class="features-grid__text">Reliable performance as an intermediate in benzamide-class insecticide synthesis, verified by HPLC analysis.</p>
+        <div class="features-grid__card">
+          <div class="features-grid__icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="1.5"/><circle cx="18" cy="9" r="1.5"/><circle cx="18" cy="15" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="6" cy="15" r="1.5"/><circle cx="6" cy="9" r="1.5"/><line x1="12" y1="8" x2="12" y2="9"/><line x1="14.6" y1="10.5" x2="15.5" y2="10"/><line x1="14.6" y1="13.5" x2="15.5" y2="14"/><line x1="12" y1="15" x2="12" y2="16"/><line x1="9.4" y1="13.5" x2="8.5" y2="14"/><line x1="9.4" y1="10.5" x2="8.5" y2="10"/></svg>
           </div>
-
-          <div class="features-grid__card">
-            <div class="features-grid__icon">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="5" r="1.5"/><circle cx="18" cy="9" r="1.5"/><circle cx="18" cy="15" r="1.5"/><circle cx="12" cy="19" r="1.5"/><circle cx="6" cy="15" r="1.5"/><circle cx="6" cy="9" r="1.5"/><line x1="12" y1="8" x2="12" y2="9"/><line x1="14.6" y1="10.5" x2="15.5" y2="10"/><line x1="14.6" y1="13.5" x2="15.5" y2="14"/><line x1="12" y1="15" x2="12" y2="16"/><line x1="9.4" y1="13.5" x2="8.5" y2="14"/><line x1="9.4" y1="10.5" x2="8.5" y2="10"/></svg>
-            </div>
-            <h4 class="features-grid__title">Stable Fluorine Pattern</h4>
-            <p class="features-grid__text">Consistent difluoro substitution provides enhanced metabolic stability in agrochemical end-products.</p>
-          </div>
-
-          <div class="features-grid__card">
-            <div class="features-grid__icon">
-              <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/><circle cx="12" cy="14" r="2"/></svg>
-            </div>
-            <h4 class="features-grid__title">Scale-Ready Quality</h4>
-            <p class="features-grid__text">Reproducible batch quality with tight specification control suitable for large-scale manufacturing.</p>
-          </div>
-
-          <div class="features-grid__card">
-            <div class="features-grid__icon">
-              <svg viewBox="0 0 24 24"><path d="M9 3h6v6l3 8H6l3-8V3z"/><path d="M6 17h12"/><path d="M10 3h4"/></svg>
-            </div>
-            <h4 class="features-grid__title">Reaction Compatible</h4>
-            <p class="features-grid__text">Works with standard amide coupling and condensation reactions used in active ingredient synthesis.</p>
-          </div>
-
-          <div class="features-grid__card">
-            <div class="features-grid__icon">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <h4 class="features-grid__title">Full Documentation</h4>
-            <p class="features-grid__text">Supplied with technical data sheet and certificate of analysis for regulatory compliance.</p>
-          </div>
-
+          <h4 class="features-grid__title">Stable Fluorine Pattern</h4>
+          <p class="features-grid__text">Consistent difluoro substitution provides enhanced metabolic stability in agrochemical end-products.</p>
         </div>
+
+        <div class="features-grid__card">
+          <div class="features-grid__icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/><circle cx="12" cy="14" r="2"/></svg>
+          </div>
+          <h4 class="features-grid__title">Scale-Ready Quality</h4>
+          <p class="features-grid__text">Reproducible batch quality with tight specification control suitable for large-scale manufacturing.</p>
+        </div>
+
+        <div class="features-grid__card">
+          <div class="features-grid__icon">
+            <svg viewBox="0 0 24 24"><path d="M9 3h6v6l3 8H6l3-8V3z"/><path d="M6 17h12"/><path d="M10 3h4"/></svg>
+          </div>
+          <h4 class="features-grid__title">Reaction Compatible</h4>
+          <p class="features-grid__text">Works with standard amide coupling and condensation reactions used in active ingredient synthesis.</p>
+        </div>
+
+        <div class="features-grid__card">
+          <div class="features-grid__icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h4 class="features-grid__title">Full Documentation</h4>
+          <p class="features-grid__text">Supplied with technical data sheet and certificate of analysis for regulatory compliance.</p>
+        </div>
+
       </div>
-    </product-tabs>
+    </div>
   </section>
 
   <!-- Packaging & Bulk Pricing -->
