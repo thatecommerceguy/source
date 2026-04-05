@@ -23,6 +23,8 @@
 
   --header-h: 72px;
   --max-w: 1200px;
+  --section-padding-block: 80px;
+  --gutter: 24px;
   --radius: 6px;
   --radius-lg: 12px;
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, .06);
@@ -92,12 +94,16 @@ h1, h2, h3, h4, h5, h6 {
 .container {
   width: 100%;
   max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 24px;
+  margin-inline: auto;
 }
 
 .section {
-  padding: 80px 0;
+  padding-block: var(--section-padding-block);
+  padding-inline: var(--gutter);
+}
+
+.section .container {
+  padding-inline: 0;
 }
 
 .section--alt {
@@ -151,6 +157,7 @@ h1, h2, h3, h4, h5, h6 {
   position: sticky;
   top: 0;
   z-index: 100;
+  padding-inline: var(--gutter);
   background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
   height: var(--header-h);
@@ -163,8 +170,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .header__inner {
   max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 24px;
+  margin-inline: auto;
   height: 100%;
   display: flex;
   align-items: center;
@@ -224,7 +230,8 @@ h1, h2, h3, h4, h5, h6 {
 /* --- Hero --- */
 .hero {
   position: relative;
-  min-height: 520px;
+  padding-block: var(--section-padding-block);
+  padding-inline: var(--gutter);
   display: flex;
   align-items: center;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-mid) 100%);
@@ -251,8 +258,7 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   z-index: 1;
   max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 24px;
+  margin-inline: auto;
   width: 100%;
 }
 
@@ -563,7 +569,7 @@ h1, h2, h3, h4, h5, h6 {
 /* --- FAQ --- */
 .faq__list {
   max-width: 768px;
-  margin: 0 auto;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1239,7 +1245,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .section {
-    padding: 56px 0;
+    --section-padding-block: 56px;
   }
 
   .section__title {
@@ -1297,8 +1303,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 480px) {
-  .container {
-    padding: 0 16px;
+  :root {
+    --gutter: 16px;
   }
 
   .hero {
