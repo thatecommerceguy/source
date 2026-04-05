@@ -1003,7 +1003,14 @@ h1, h2, h3, h4, h5, h6 {
   height: auto;
 }
 
+.product-hero__info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .product-hero__tag {
+  align-self: start;
   display: inline-block;
   font-size: .72rem;
   font-weight: 600;
@@ -1111,6 +1118,16 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  margin-top: auto;
+}
+
+quote-modal,
+quote-modal > .btn {
+  width: 100%;
+}
+
+quote-modal > .btn {
+  justify-content: center;
 }
 
 /* --- Tabs --- */
