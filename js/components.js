@@ -278,6 +278,67 @@ customElements.define("product-tabs", ProductTabs);
 
 
 /**
+ * <review-carousel> — Auto-scrolling testimonial carousel with dots + arrows
+ */
+class ReviewCarousel extends HTMLElement {
+  connectedCallback() {
+    this._track = this.querySelector(".reviews__track");
+    this._cards = Array.from(this._track.children);
+    this._dotsWrap = this.querySelector(".reviews__dots");
+    this._idx = 0;
+
+    /* how many cards visible at once */
+    this._getVisible = () => window.innerWidth >= 769 ? 2 : 1;
+
+    /* build dots */
+    this._buildDots();
+
+    /* arrows */
+    this.querySelector('[data-dir="prev"]').addEventListener("click", () => this._go(this._idx - 1));
+    this.querySelector('[data-dir="next"]').addEventListener("click", () => this._go(this._idx + 1));
+
+    /* auto-play */
+    this._play();
+    this.addEventListener("pointerenter", () => clearInterval(this._timer));
+    this.addEventListener("pointerleave", () => this._play());
+
+    /* rebuild dots on resize */
+    window.addEventListener("resize", () => {
+      this._buildDots();
+      this._go(0);
+    });
+  }
+
+  _buildDots() {
+    const pages = this._cards.length - this._getVisible() + 1;
+    this._dotsWrap.innerHTML = "";
+    for (let i = 0; i < pages; i++) {
+      const dot = document.createElement("button");
+      dot.className = "reviews__dot" + (i === this._idx ? " reviews__dot--active" : "");
+      dot.addEventListener("click", () => this._go(i));
+      this._dotsWrap.appendChild(dot);
+    }
+  }
+
+  _go(i) {
+    const max = this._cards.length - this._getVisible();
+    this._idx = i < 0 ? max : i > max ? 0 : i;
+    const card = this._cards[this._idx];
+    this._track.scrollTo({ left: card.offsetLeft - this._track.offsetLeft, behavior: "smooth" });
+    this._dotsWrap.querySelectorAll(".reviews__dot").forEach((d, j) =>
+      d.classList.toggle("reviews__dot--active", j === this._idx)
+    );
+  }
+
+  _play() {
+    this._timer = setInterval(() => this._go(this._idx + 1), 5000);
+  }
+}
+
+customElements.define("review-carousel", ReviewCarousel);
+
+
+/**
  * Scroll-direction header: show on scroll up, hide on scroll down.
  */
 (function () {

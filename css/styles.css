@@ -581,6 +581,141 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.55;
 }
 
+/* --- Reviews Carousel --- */
+review-carousel {
+  display: block;
+  position: relative;
+}
+
+.reviews__track {
+  display: flex;
+  gap: 20px;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.reviews__card {
+  min-width: 100%;
+  flex: 0 0 100%;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+@media (min-width: 769px) {
+  .reviews__card {
+    min-width: calc(50% - 10px);
+    flex: 0 0 calc(50% - 10px);
+  }
+}
+
+.reviews__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+.reviews__stars svg {
+  width: 16px;
+  height: 16px;
+}
+
+.reviews__text {
+  font-size: .9rem;
+  color: var(--color-text);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.reviews__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: .02em;
+}
+
+.reviews__name {
+  display: block;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.reviews__role {
+  display: block;
+  font-size: .75rem;
+  color: var(--color-text-light);
+  margin-top: 1px;
+}
+
+.reviews__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.reviews__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.reviews__btn:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.reviews__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.reviews__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.reviews__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.reviews__dot--active {
+  background: var(--color-primary);
+  transform: scale(1.25);
+}
+
 /* --- FAQ --- */
 .faq__list {
   max-width: 768px;
