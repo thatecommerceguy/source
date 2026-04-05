@@ -297,3 +297,245 @@ customElements.define("product-tabs", ProductTabs);
     last = y;
   }, { passive: true });
 })();
+
+
+/**
+ * <quote-modal> — Modal dialog with a quote request form
+ *
+ * Usage:
+ *   <quote-modal product="2,6-Difluorobenzamide" cas="18509-18-7">
+ *     <button class="btn btn--primary">Request Quote</button>
+ *   </quote-modal>
+ */
+class QuoteModal extends HTMLElement {
+  connectedCallback() {
+    const trigger = this.querySelector("[data-trigger]") || this.querySelector("button, a");
+    if (trigger) {
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        this._open();
+      });
+    }
+  }
+
+  _open() {
+    if (this._overlay) return;
+
+    const product = this.getAttribute("product") || "";
+    const cas = this.getAttribute("cas") || "";
+
+    const overlay = document.createElement("div");
+    overlay.className = "quote-modal__overlay";
+
+    const dialog = document.createElement("div");
+    dialog.className = "quote-modal__dialog";
+    dialog.innerHTML = `
+      <div class="quote-modal__header">
+        <h2 class="quote-modal__title">Request a Quote</h2>
+        <button class="quote-modal__close" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <p class="quote-modal__product">${product}${cas ? " (CAS " + cas + ")" : ""}</p>
+      <form class="quote-modal__form" action="mailto:info@abenterprisesindia.com" method="post" enctype="text/plain">
+        <input type="hidden" name="product" value="${product} — CAS ${cas}">
+        <div class="quote-modal__row">
+          <div class="quote-modal__field">
+            <label class="quote-modal__label" for="qm-name">Full Name *</label>
+            <input class="quote-modal__input" type="text" id="qm-name" name="name" required>
+          </div>
+          <div class="quote-modal__field">
+            <label class="quote-modal__label" for="qm-email">Email *</label>
+            <input class="quote-modal__input" type="email" id="qm-email" name="email" required>
+          </div>
+        </div>
+        <div class="quote-modal__row">
+          <div class="quote-modal__field">
+            <label class="quote-modal__label" for="qm-company">Company</label>
+            <input class="quote-modal__input" type="text" id="qm-company" name="company">
+          </div>
+          <div class="quote-modal__field">
+            <label class="quote-modal__label" for="qm-phone">Phone</label>
+            <input class="quote-modal__input" type="tel" id="qm-phone" name="phone">
+          </div>
+        </div>
+        <div class="quote-modal__row">
+          <div class="quote-modal__field">
+            <label class="quote-modal__label" for="qm-qty">Quantity Required</label>
+            <input class="quote-modal__input" type="text" id="qm-qty" name="quantity" placeholder="e.g. 50 kg">
+          </div>
+          <div class="quote-modal__field">
+            <label class="quote-modal__label" for="qm-grade">Grade / Purity</label>
+            <input class="quote-modal__input" type="text" id="qm-grade" name="grade" placeholder="e.g. ≥98% HPLC">
+          </div>
+        </div>
+        <div class="quote-modal__field quote-modal__field--full">
+          <label class="quote-modal__label" for="qm-msg">Additional Details</label>
+          <textarea class="quote-modal__textarea" id="qm-msg" name="message" rows="3" placeholder="Packaging preference, delivery timeline, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary quote-modal__submit">Submit Quote Request</button>
+      </form>
+    `;
+
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+    document.body.style.overflow = "hidden";
+    this._overlay = overlay;
+
+    requestAnimationFrame(() => {
+      overlay.classList.add("quote-modal__overlay--open");
+      dialog.classList.add("quote-modal__dialog--open");
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) this._close();
+    });
+    dialog.querySelector(".quote-modal__close").addEventListener("click", () => this._close());
+    document.addEventListener("keydown", this._esc = (e) => {
+      if (e.key === "Escape") this._close();
+    });
+  }
+
+  _close() {
+    if (!this._overlay) return;
+    this._overlay.classList.remove("quote-modal__overlay--open");
+    this._overlay.querySelector(".quote-modal__dialog").classList.remove("quote-modal__dialog--open");
+    setTimeout(() => {
+      this._overlay.remove();
+      this._overlay = null;
+      document.body.style.overflow = "";
+    }, 250);
+    document.removeEventListener("keydown", this._esc);
+  }
+}
+
+customElements.define("quote-modal", QuoteModal);
+
+/* Inject quote-modal styles */
+(function () {
+  if (document.getElementById("quote-modal-styles")) return;
+  const s = document.createElement("style");
+  s.id = "quote-modal-styles";
+  s.textContent = `
+    quote-modal { display: inline-block; }
+
+    .quote-modal__overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .quote-modal__overlay--open { opacity: 1; }
+
+    .quote-modal__dialog {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      transform: translateY(16px) scale(.97);
+      transition: transform .25s cubic-bezier(.4,0,.2,1);
+    }
+    .quote-modal__dialog--open {
+      transform: translateY(0) scale(1);
+    }
+
+    .quote-modal__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .quote-modal__title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-primary, #0C2340);
+    }
+
+    .quote-modal__close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--color-text-light, #6B7280);
+      transition: color .15s;
+    }
+    .quote-modal__close:hover { color: var(--color-text, #1A1A2E); }
+
+    .quote-modal__product {
+      font-size: .85rem;
+      color: var(--color-accent, #C8A84E);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .quote-modal__form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .quote-modal__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .quote-modal__field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .quote-modal__field--full { width: 100%; }
+
+    .quote-modal__label {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--color-text, #1A1A2E);
+    }
+
+    .quote-modal__input,
+    .quote-modal__textarea {
+      padding: 9px 12px;
+      border: 1px solid var(--color-border, #E2E4E8);
+      border-radius: 6px;
+      font-size: .88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s;
+      background: #fff;
+    }
+    .quote-modal__input:focus,
+    .quote-modal__textarea:focus {
+      border-color: var(--color-primary-mid, #1B4D6E);
+    }
+
+    .quote-modal__textarea {
+      resize: vertical;
+      min-height: 72px;
+    }
+
+    .quote-modal__submit {
+      align-self: flex-start;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .quote-modal__dialog { padding: 24px 20px; }
+      .quote-modal__row { grid-template-columns: 1fr; }
+    }
+  `;
+  document.head.appendChild(s);
+})();
