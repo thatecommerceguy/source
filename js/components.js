@@ -75,6 +75,15 @@ class NavMenu extends HTMLElement {
     });
     drawer.appendChild(mobileNav);
 
+    /* CTA in drawer */
+    const ctaLink = document.querySelector(".header__cta");
+    if (ctaLink) {
+      const mobileCta = ctaLink.cloneNode(true);
+      mobileCta.className = "nav-menu__mobile-cta";
+      mobileCta.addEventListener("click", () => this._toggle());
+      drawer.appendChild(mobileCta);
+    }
+
     /* Overlay */
     const overlay = document.createElement("div");
     overlay.className = "nav-menu__overlay";
@@ -208,6 +217,24 @@ class NavMenu extends HTMLElement {
           border-left: 3px solid var(--color-primary);
         }
 
+        .nav-menu__mobile-cta {
+          display: block;
+          margin: 16px 20px;
+          padding: 12px 20px;
+          font-size: .88rem;
+          font-weight: 600;
+          text-align: center;
+          background: var(--color-accent, #8FAB4C);
+          color: #fff;
+          border-radius: 6px;
+          text-decoration: none;
+          transition: background .15s;
+        }
+
+        .nav-menu__mobile-cta:hover {
+          background: var(--color-accent-hover, #7D9740);
+        }
+
         @media (max-width: 768px) {
           .nav-menu__desktop { display: none; }
           .nav-menu__toggle { display: block; }
@@ -315,6 +342,7 @@ class ReviewCarousel extends HTMLElement {
     for (let i = 0; i < pages; i++) {
       const dot = document.createElement("button");
       dot.className = "reviews__dot" + (i === this._idx ? " reviews__dot--active" : "");
+      dot.setAttribute("aria-label", "Go to review " + (i + 1));
       dot.addEventListener("click", () => this._go(i));
       this._dotsWrap.appendChild(dot);
     }
@@ -522,7 +550,7 @@ customElements.define("quote-modal", QuoteModal);
     .quote-modal__title {
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--color-primary, #0C2340);
+      color: var(--color-primary, #1A2E14);
     }
 
     .quote-modal__close {
@@ -533,11 +561,11 @@ customElements.define("quote-modal", QuoteModal);
       color: var(--color-text-light, #6B7280);
       transition: color .15s;
     }
-    .quote-modal__close:hover { color: var(--color-text, #1A1A2E); }
+    .quote-modal__close:hover { color: var(--color-text, #1A1A1A); }
 
     .quote-modal__product {
       font-size: .85rem;
-      color: var(--color-accent, #C8A84E);
+      color: var(--color-accent, #8FAB4C);
       font-weight: 500;
       margin-bottom: 24px;
     }
@@ -564,7 +592,7 @@ customElements.define("quote-modal", QuoteModal);
     .quote-modal__label {
       font-size: .78rem;
       font-weight: 600;
-      color: var(--color-text, #1A1A2E);
+      color: var(--color-text, #1A1A1A);
     }
 
     .quote-modal__input,
@@ -580,7 +608,7 @@ customElements.define("quote-modal", QuoteModal);
     }
     .quote-modal__input:focus,
     .quote-modal__textarea:focus {
-      border-color: var(--color-primary-mid, #1B4D6E);
+      border-color: var(--color-primary-mid, #3A5F2E);
     }
 
     .quote-modal__textarea {
