@@ -762,8 +762,7 @@ review-carousel {
 
 /* --- FAQ --- */
 .faq__list {
-  max-width: 768px;
-  margin-inline: auto;
+  --max-w: 768px;
   display: flex;
   flex-direction: column;
   gap: 12px;
