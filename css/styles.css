@@ -896,7 +896,7 @@ review-carousel {
 .footer__bottom {
   border-top: 1px solid rgba(255, 255, 255, .08);
   margin-top: 40px;
-  padding: 20px 0;
+  padding-top: 20px;
   font-size: .8rem;
   color: rgba(255, 255, 255, .35);
   text-align: center;
@@ -1081,7 +1081,7 @@ review-carousel {
 
 /* --- Timeline --- */
 .timeline {
-  max-width: 680px;
+  --max-w: 680px;
   margin: 0 auto;
   position: relative;
   padding-left: 32px;
