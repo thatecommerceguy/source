@@ -100,6 +100,12 @@ h6 {
   font-weight: 600;
 }
 
+/* --- Section Styles --- */
+:where(section:not(section section)) {
+  padding-block: var(--section-padding-block);
+  padding-inline: var(--gutter);
+}
+
 /* --- Utility --- */
 .container {
   width: 100%;
@@ -176,8 +182,6 @@ h6 {
 }
 
 .header__inner {
-  max-width: var(--max-w);
-  margin-inline: auto;
   height: 100%;
   display: flex;
   align-items: center;
